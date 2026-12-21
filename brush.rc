@@ -1,0 +1,259 @@
+#include <windows.h>
+#include "ids.h"
+
+ID_MENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+       MENUITEM "&New\tCtrl+N", M_NEW
+       MENUITEM "New &large canvas (640x480)", M_LARGE
+       MENUITEM "&Open...", M_OPEN
+       MENUITEM "&Save\tCtrl+S", M_SAVE_NOW
+       MENUITEM "Save &As...", M_SAVE
+       MENUITEM SEPARATOR
+       MENUITEM "Page Set&up...", M_PAGE_SETUP
+       MENUITEM "Export &PostScript file...", M_PAGE_FILE
+       MENUITEM SEPARATOR
+       MENUITEM "E&xit", M_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+       MENUITEM "&Undo\tAlt+Backspace", M_UNDO
+       MENUITEM SEPARATOR
+       MENUITEM "Cu&t\tShift+Del", M_CUT
+       MENUITEM "&Copy\tCtrl+Ins", M_COPY
+       MENUITEM "&Paste\tShift+Ins", M_PASTE
+       MENUITEM SEPARATOR
+       MENUITEM "Copy &To...", M_COPY_TO
+       MENUITEM "Paste &From...", M_PASTE_FROM
+       MENUITEM "Cut to Fi&le...", M_CUT_TO
+    END
+    POPUP "&Tools"
+    BEGIN
+       MENUITEM "&Pen", M_PEN
+       MENUITEM "&Brush", M_BRUSH
+       MENUITEM "&Airbrush", M_AIRBRUSH
+       MENUITEM "&Text", M_TEXT
+       MENUITEM "&Line", M_LINE
+       MENUITEM "&Curve", M_CURVE
+       MENUITEM "&Eraser", M_ERASE
+       MENUITEM "Color eraser (&match ink)", M_COLOR_ERASE
+       MENUITEM "Replace color in vie&w", M_COLOR_REPLACE
+       MENUITEM "Eyedroppe&r", M_PICK
+       MENUITEM "Paint roller (&fill)", M_BUCKET
+       MENUITEM "&Select rectangle", M_SELECT
+       MENUITEM "Sc&issors", M_SCISSORS
+       MENUITEM SEPARATOR
+       MENUITEM "&Box", M_BOX
+       MENUITEM "Filled b&ox", M_BOX_SOLID
+       MENUITEM "Rounded bo&x", M_ROUND_BOX
+       MENUITEM "Filled rounde&d box", M_ROUND_SOLID
+       MENUITEM "O&val", M_OVAL
+       MENUITEM "&Filled oval", M_OVAL_SOLID
+       MENUITEM "Poly&gon", M_POLY
+       MENUITEM "Filled polygo&n", M_POLY_SOLID
+    END
+    POPUP "&Pick"
+    BEGIN
+       MENUITEM "Flip &Horizontal", M_FLIP_H
+       MENUITEM "Flip &Vertical", M_FLIP_V
+       MENUITEM "&Inverse", M_INVERSE
+       MENUITEM "&Shrink + Grow", M_SCALE
+       MENUITEM "&Tilt", M_TILT
+       MENUITEM SEPARATOR
+       MENUITEM "&Clear", M_CLEAR
+    END
+    POPUP "&View"
+    BEGIN
+       MENUITEM "Zoom &In\tCtrl+Z", M_ZOOM_IN
+       MENUITEM "Zoom &Out\tCtrl+O", M_ZOOM_OUT
+       MENUITEM SEPARATOR
+       MENUITEM "Original-size &inset", M_MINI
+       MENUITEM "&View Picture\tCtrl+C", M_PICTURE
+    END
+    POPUP "&Ink"
+    BEGIN
+       MENUITEM "Blac&k", M_BLACK
+       MENUITEM "&White", M_WHITE
+       MENUITEM "Chec&kerboard (B/W)", M_MONO_CHECK
+       MENUITEM "&Red", M_RED
+       MENUITEM "&Green", M_GREEN
+       MENUITEM "&Blue", M_BLUE
+       MENUITEM "&Yellow", M_YELLOW
+       MENUITEM "&Cyan", M_CYAN
+       MENUITEM "&Magenta", M_MAGENTA
+       MENUITEM SEPARATOR
+       POPUP "&Background"
+       BEGIN
+           MENUITEM "Blac&k", M_BG_BLACK
+           MENUITEM "&White", M_BG_WHITE
+           MENUITEM "Chec&kerboard (B/W)", M_MONO_BG_CHECK
+           MENUITEM "&Red", M_BG_RED
+           MENUITEM "&Green", M_BG_GREEN
+           MENUITEM "&Blue", M_BG_BLUE
+           MENUITEM "&Yellow", M_BG_YELLOW
+           MENUITEM "&Cyan", M_BG_CYAN
+           MENUITEM "&Magenta", M_BG_MAGENTA
+       END
+    END
+    POPUP "&Options"
+    BEGIN
+       MENUITEM "&Image Attributes...", M_IMAGE_ATTRIBUTES
+       MENUITEM "&Brush Shapes...", M_BRUSH_SHAPES
+       MENUITEM "Text &Font...", M_TEXT_FONT
+       MENUITEM "&Edit Colors...", M_EDIT_COLORS
+       MENUITEM "&Get Colors...", M_GET_COLORS
+       MENUITEM "&Save Colors...", M_SAVE_COLORS
+       MENUITEM "&Keyboard Pen (K)", M_KEY_PEN
+       POPUP "&Linesize"
+       BEGIN
+           MENUITEM "&1 pixel", M_WIDTH_1
+           MENUITEM "&2 pixels", M_WIDTH_2
+           MENUITEM "&3 pixels", M_WIDTH_3
+           MENUITEM "&4 pixels", M_WIDTH_4
+           MENUITEM "&5 pixels", M_WIDTH_5
+           MENUITEM "&6 pixels", M_WIDTH_6
+           MENUITEM "&7 pixels", M_WIDTH_7
+       END
+    END
+    POPUP "&Style"
+    BEGIN
+       MENUITEM "&Normal", M_TEXT_NORMAL
+       MENUITEM "&Bold\tCtrl+B", M_TEXT_BOLD
+       MENUITEM "&Italic\tCtrl+I", M_TEXT_ITALIC
+       MENUITEM "&Underline\tCtrl+U", M_TEXT_UNDERLINE
+    END
+    POPUP "Si&ze"
+    BEGIN
+       MENUITEM "&Default (native raster)", M_TEXT_SIZE_NATIVE
+       MENUITEM "&30 pt (2x System raster)", M_TEXT_SIZE_DOUBLE
+    END
+END
+
+ID_IMAGE_ATTRIBUTES DIALOG 26, 35, 224, 103
+STYLE WS_POPUP | WS_BORDER | WS_SYSMENU | WS_CAPTION | DS_MODALFRAME
+CAPTION "Image Attributes"
+BEGIN
+    LTEXT "&Width:", -1, 7, 10, 38, 10
+    EDITTEXT ID_IMAGE_W, 46, 8, 37, 12, ES_AUTOHSCROLL
+    LTEXT "&Height:", -1, 7, 28, 38, 10
+    EDITTEXT ID_IMAGE_H, 46, 26, 37, 12, ES_AUTOHSCROLL
+    GROUPBOX "Units", -1, 96, 4, 58, 63
+    RADIOBUTTON "&in", ID_IMAGE_IN, 103, 15, 43, 10, WS_GROUP | WS_TABSTOP
+    RADIOBUTTON "&cm", ID_IMAGE_CM, 103, 32, 43, 10
+    RADIOBUTTON "&pels", ID_IMAGE_PEL, 103, 49, 43, 10
+    DEFPUSHBUTTON "OK", IDOK, 165, 7, 52, 14, WS_GROUP
+    PUSHBUTTON "Cancel", IDCANCEL, 165, 25, 52, 14
+    PUSHBUTTON "&Default", ID_IMAGE_DEFAULT, 165, 43, 52, 14
+    GROUPBOX "Colors", -1, 7, 41, 87, 38
+    RADIOBUTTON "&Black and White", ID_IMAGE_MONO, 12, 52, 77, 10, WS_GROUP | WS_TABSTOP
+    RADIOBUTTON "Co&lors", ID_IMAGE_COLOR, 12, 65, 77, 10
+    LTEXT "Defaults apply to File > New.", ID_IMAGE_STATUS, 7, 85, 212, 11
+END
+
+ID_PAGE_SETUP DIALOG 12, 24, 224, 133
+STYLE WS_POPUP | WS_BORDER | WS_SYSMENU | WS_CAPTION | DS_MODALFRAME
+CAPTION "Page Setup"
+BEGIN
+    LTEXT "&Header:", -1, 7, 9, 36, 9
+    EDITTEXT ID_PAGE_HEAD, 44, 7, 116, 12, ES_AUTOHSCROLL
+    LTEXT "&Footer:", -1, 7, 26, 36, 9
+    EDITTEXT ID_PAGE_FOOT, 44, 24, 116, 12, ES_AUTOHSCROLL
+    GROUPBOX "Margins (inches)", -1, 7, 41, 153, 49
+    LTEXT "&Top:", -1, 13, 55, 22, 9
+    EDITTEXT ID_PAGE_TOP, 38, 53, 32, 12, ES_AUTOHSCROLL
+    LTEXT "&Bottom:", -1, 76, 55, 39, 9
+    EDITTEXT ID_PAGE_BOTTOM, 119, 53, 33, 12, ES_AUTOHSCROLL
+    LTEXT "&Left:", -1, 13, 72, 24, 9
+    EDITTEXT ID_PAGE_LEFT, 38, 70, 32, 12, ES_AUTOHSCROLL
+    LTEXT "&Right:", -1, 76, 72, 36, 9
+    EDITTEXT ID_PAGE_RIGHT, 119, 70, 33, 12, ES_AUTOHSCROLL
+    GROUPBOX "Print file on US Letter", -1, 7, 92, 153, 24
+    RADIOBUTTON "&Portrait", ID_PAGE_PORTRAIT, 13, 102, 72, 9, WS_GROUP | WS_TABSTOP
+    RADIOBUTTON "L&andscape", ID_PAGE_LANDSCAPE, 86, 102, 70, 9
+    LTEXT "", ID_PAGE_STATUS, 7, 120, 209, 10
+    DEFPUSHBUTTON "OK", IDOK, 168, 7, 48, 14, WS_GROUP
+    PUSHBUTTON "Cancel", IDCANCEL, 168, 25, 48, 14
+END
+
+ID_BRUSH_SHAPES DIALOG 24, 26, 176, 78
+STYLE WS_POPUP | WS_BORDER | WS_SYSMENU | WS_CAPTION | DS_MODALFRAME
+CAPTION "Brush Shapes"
+BEGIN
+    RADIOBUTTON "S&quare", ID_TIP_SQUARE, 10, 8, 74, 10, WS_GROUP | WS_TABSTOP
+    RADIOBUTTON "&Round", ID_TIP_ROUND, 10, 21, 74, 10
+    RADIOBUTTON "&Horizontal", ID_TIP_H, 10, 34, 74, 10
+    RADIOBUTTON "&Vertical", ID_TIP_V, 92, 8, 77, 10
+    RADIOBUTTON "&Up diagonal", ID_TIP_UP, 92, 21, 77, 10
+    RADIOBUTTON "&Down diagonal", ID_TIP_DOWN, 92, 34, 77, 10
+    DEFPUSHBUTTON "OK", IDOK, 62, 56, 51, 14, WS_GROUP
+    PUSHBUTTON "Cancel", IDCANCEL, 120, 56, 48, 14
+END
+
+ID_EDIT_COLORS DIALOG 24, 29, 217, 101
+STYLE WS_POPUP | WS_BORDER | WS_SYSMENU | WS_CAPTION | DS_MODALFRAME
+CAPTION "Edit Colors"
+BEGIN
+    LTEXT "&Red", -1, 7, 13, 35, 10
+    EDITTEXT ID_RGB_RED, 43, 11, 25, 12, ES_AUTOHSCROLL
+    LTEXT "&Green", -1, 7, 31, 35, 10
+    EDITTEXT ID_RGB_GREEN, 43, 29, 25, 12, ES_AUTOHSCROLL
+    LTEXT "&Blue", -1, 7, 49, 35, 10
+    EDITTEXT ID_RGB_BLUE, 43, 47, 25, 12, ES_AUTOHSCROLL
+    LTEXT "Preview", -1, 167, 10, 40, 10
+    LTEXT "0 to 255 per channel", ID_RGB_STATUS, 7, 65, 194, 10
+    DEFPUSHBUTTON "OK", IDOK, 52, 81, 49, 14
+    PUSHBUTTON "Cancel", IDCANCEL, 108, 81, 47, 14
+    PUSHBUTTON "Reset", ID_RGB_RESET, 162, 81, 47, 14
+END
+
+ID_TEXT_FONT DIALOG 26, 30, 178, 98
+STYLE WS_POPUP | WS_BORDER | WS_SYSMENU | WS_CAPTION | DS_MODALFRAME
+CAPTION "Text Font"
+BEGIN
+    LTEXT "Available screen fonts:", -1, 8, 7, 162, 10
+    LISTBOX ID_FONT_LIST, 8, 20, 162, 53, LBS_NOTIFY | WS_VSCROLL | WS_TABSTOP | WS_BORDER
+    DEFPUSHBUTTON "OK", IDOK, 63, 78, 51, 14
+    PUSHBUTTON "Cancel", IDCANCEL, 120, 78, 51, 14
+END
+
+ID_PATH DIALOG 14, 32, 225, 68
+STYLE WS_POPUP | WS_BORDER | WS_SYSMENU | WS_CAPTION | DS_MODALFRAME
+CAPTION "File name"
+BEGIN
+    LTEXT "Type a DOS path:", ID_HINT, 7, 7, 211, 10
+    EDITTEXT ID_EDIT, 7, 22, 210, 12, ES_AUTOHSCROLL
+    DEFPUSHBUTTON "OK", IDOK, 108, 46, 51, 14
+    PUSHBUTTON "Cancel", IDCANCEL, 166, 46, 51, 14
+END
+
+ID_SAVE_PATH DIALOG 14, 25, 225, 90
+STYLE WS_POPUP | WS_BORDER | WS_SYSMENU | WS_CAPTION | DS_MODALFRAME
+CAPTION "Save As"
+BEGIN
+    LTEXT "Type a DOS path ending in .BMP or .PCX:", ID_HINT, 7, 7, 211, 10
+    EDITTEXT ID_EDIT, 7, 20, 210, 12, ES_AUTOHSCROLL
+    GROUPBOX "BMP depth (ignored for PCX)", -1, 7, 34, 210, 28
+    RADIOBUTTON "&1-bit", ID_DEPTH_1, 14, 46, 41, 10, WS_GROUP | WS_TABSTOP
+    RADIOBUTTON "&4-bit", ID_DEPTH_4, 64, 46, 41, 10
+    RADIOBUTTON "&8-bit", ID_DEPTH_8, 114, 46, 41, 10
+    RADIOBUTTON "&24-bit", ID_DEPTH_24, 164, 46, 44, 10
+    DEFPUSHBUTTON "OK", IDOK, 108, 67, 51, 14, WS_GROUP
+    PUSHBUTTON "Cancel", IDCANCEL, 166, 67, 48, 14
+END
+
+ID_ACCEL ACCELERATORS
+BEGIN
+    "N", M_NEW, VIRTKEY, CONTROL
+    "S", M_SAVE_NOW, VIRTKEY, CONTROL
+    "Z", M_ZOOM_IN, VIRTKEY, CONTROL
+    "O", M_ZOOM_OUT, VIRTKEY, CONTROL
+    "C", M_PICTURE, VIRTKEY, CONTROL
+    "U", M_TEXT_UNDERLINE, VIRTKEY, CONTROL
+    "B", M_TEXT_BOLD, VIRTKEY, CONTROL
+    "I", M_TEXT_ITALIC, VIRTKEY, CONTROL
+    VK_BACK, M_UNDO, VIRTKEY, ALT
+    VK_DELETE, M_CUT, VIRTKEY, SHIFT
+    VK_INSERT, M_COPY, VIRTKEY, CONTROL
+    VK_INSERT, M_PASTE, VIRTKEY, SHIFT
+END

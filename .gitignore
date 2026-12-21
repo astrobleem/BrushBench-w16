@@ -1,0 +1,9 @@
+*.o
+*.obj
+*.map
+*.err
+*.exe
+*.res
+*.log
+/build/
+/__pycache__/
