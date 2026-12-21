@@ -22,7 +22,9 @@ Fresh VGA capture from the editor running on ELKS W16 in QEMU (cropped to the ap
 
 ![BrushBench displaying the beach on ELKS W16](screenshots/BrushBench-Beach-ELKS-W16.png)
 
-![A sunny beach painting built up in stages](demo/Beach-Painting.gif)
+![BrushBench beach painting timelapse on ELKS W16](demo/Beach-in-BrushBench.gif)
+
+The timelapse uses actual VGA frames from a scripted demo run. See the [in-progress screen](screenshots/BrushBench-Beach-in-progress.png) or the [original palette version](demo/Beach-Painting.gif).
 
 ## Build
 
