@@ -1,12 +1,8 @@
 #!/bin/sh
-if [ "$1" = --help ]; then
+if [ "$#" -gt 0 ] && [ "$1" = --help ]; then
     echo 'BrushBench: a Win16 drawing and bitmap editor.'
     echo 'Usage: brush [IMAGE.BMP]'
-    echo 'Requires the separate w16 package and a writable scratch directory.'
+    echo 'Run in a writable directory.'
     exit 0
 fi
-if [ ! -x /bin/w16 ]; then
-    echo 'brush: install the separate w16 package first (ept install -n w16).' >&2
-    exit 1
-fi
-exec /bin/w16 /lib/brush/brush.exe "$@"
+exec /bin/w16 /lib/w16/brush.exe "$@"

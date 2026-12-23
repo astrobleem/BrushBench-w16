@@ -10,28 +10,30 @@ Open `BRUSH.EXE` in Windows 3.0. Choose **File → Open** and select `BEACH.BMP`
 
 The source and executable above can also run on the separate
 [ELKS W16 runtime](https://github.com/astrobleem/elks-w16). The compact EPT
-package is named `brush` and requires the separate `w16` package. It adds
-only `/bin/brush` and `/lib/brush/brush.exe`, not another copy of W16 or Nano-X.
-Once both recipes are available in the official EPT nightly:
+package bundles the original BrushBench executable with `w16`; there is no
+separate app package. The proposed package installs `/bin/brush` and
+`/lib/w16/brush.exe` alongside the W16 runtime. Once the W16 recipe is available
+in the official EPT nightly:
 
 ```sh
 ept install -n w16
-ept install -n brush
-brush
+w16
 ```
 
-This is a proposed EPT package, not yet an official hosted download.
-`brush --help` describes the launcher. Run from a writable working
+Choose **B) BrushBench** in the W16 menu, or run `brush` directly.
+`brush --help` describes the launcher. This is proposed packaging, not yet
+an official hosted download. Run from a writable working
 directory for the app's temporary canvas files.
 
 **Native real-mode CGA in QEMU (emulated 486):** the unmodified 82,646-byte application
 opened normally, drew a pen stroke, restored the exact previous canvas
-with Undo, and exited cleanly. This required sufficient conventional
+with Undo, saved and reopened an 8-bit BMP in a separate test, refused to overwrite
+existing files and exited cleanly. This required sufficient conventional
 memory: the tested emulated system worked with an 8 KiB conventional disk
 buffer cache, or a 64 KiB XMS-backed cache. The
 ordinary launcher ran out of memory with the stock 64 KiB or 16 KiB
 conventional cache. This is not a recommendation to change a physical
-machine's boot settings without testing it.
+machine's boot settings without testing it. The [W16 setup instructions](https://github.com/astrobleem/elks-w16#free-enough-conventional-memory-for-brushbench) show how to change the disk cache, if needed, and check memory.
 
 ![BrushBench after a keyboard pen stroke in native ELKS CGA](screenshots/brush-cga.png)
 
