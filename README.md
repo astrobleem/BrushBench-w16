@@ -9,21 +9,17 @@ Open `BRUSH.EXE` in Windows 3.0. Choose **File → Open** and select `BEACH.BMP`
 ## Run on ELKS W16
 
 The source and executable above can also run on the separate
-[ELKS W16 runtime](https://github.com/astrobleem/elks-w16). The compact EPT
-package bundles the original BrushBench executable with `w16`; there is no
-separate app package. The proposed package installs `/bin/brush` and
-`/lib/w16/brush.exe` alongside the W16 runtime. Once the W16 recipe is available
-in the official EPT nightly:
+[ELKS W16 runtime](https://github.com/astrobleem/elks-w16). BrushBench is an optional
+compatibility example, not a separate EPT package and not included in the
+default W16 package. Copy the downloaded `BRUSH.EXE` into a writable directory
+on ELKS, then launch it from that directory:
 
 ```sh
-ept install -n w16
-w16
+w16 BRUSH.EXE
 ```
 
-Choose **B) BrushBench** in the W16 menu, or run `brush` directly.
-`brush --help` describes the launcher. This is proposed packaging, not yet
-an official hosted download. Run from a writable working
-directory for the app's temporary canvas files.
+You can also type `w16` without arguments to browse to the executable using
+the graphical Run dialog. Use a writable working directory for temporary canvas files.
 
 **Native real-mode CGA in QEMU (emulated 486):** the unmodified 82,646-byte application
 opened normally, drew a pen stroke, restored the exact previous canvas
