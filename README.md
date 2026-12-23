@@ -6,6 +6,37 @@ BrushBench is an original 8086 Win16 paint program and a practical compatibility
 
 Open `BRUSH.EXE` in Windows 3.0. Choose **File → Open** and select `BEACH.BMP` to try the sample. To save a drawing, choose a new `.BMP` or `.PCX` filename. This build deliberately refuses to overwrite existing images.
 
+## Run on ELKS W16
+
+The source and executable above can also run on the separate
+[ELKS W16 runtime](https://github.com/astrobleem/elks-w16). The compact EPT
+package is named `brush` and requires the separate `w16` package. It adds
+only `/bin/brush` and `/lib/brush/brush.exe`, not another copy of W16 or Nano-X.
+Once both recipes are available in the official EPT nightly:
+
+```sh
+ept install -n w16
+ept install -n brush
+brush
+```
+
+This is a proposed EPT package, not yet an official hosted download.
+`brush --help` describes the launcher. Run from a writable working
+directory for the app's temporary canvas files.
+
+**Native real-mode CGA in QEMU (emulated 486):** the unmodified 82,646-byte application
+opened normally, drew a pen stroke, restored the exact previous canvas
+with Undo, and exited cleanly. This required sufficient conventional
+memory: the tested emulated system worked with an 8 KiB conventional disk
+buffer cache, or a 64 KiB XMS-backed cache. The
+ordinary launcher ran out of memory with the stock 64 KiB or 16 KiB
+conventional cache. This is not a recommendation to change a physical
+machine's boot settings without testing it.
+
+![BrushBench after a keyboard pen stroke in native ELKS CGA](screenshots/brush-cga.png)
+
+The existing VGA example below is a separate experimental display build.
+
 ## What's in this build
 
 - Pencil, brushes, airbrush, erasers, patterned fills, polygons, curves, and Scissors
