@@ -29,7 +29,7 @@ memory: the tested emulated system worked with an 8 KiB conventional disk
 buffer cache, or a 64 KiB XMS-backed cache. The
 ordinary launcher ran out of memory with the stock 64 KiB or 16 KiB
 conventional cache. This is not a recommendation to change a physical
-machine's boot settings without testing it. The [W16 setup instructions](https://github.com/astrobleem/elks-w16#free-enough-conventional-memory-for-brushbench) show how to change the disk cache, if needed, and check memory.
+machine's boot settings without testing it. The [W16 setup instructions](https://github.com/astrobleem/elks-w16#free-enough-conventional-memory) show how to change the disk cache, if needed, and check memory.
 
 ![BrushBench after a keyboard pen stroke in native ELKS CGA](screenshots/brush-cga.png)
 
